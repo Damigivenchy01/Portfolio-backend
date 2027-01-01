@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const slugify = require("slugify");
 
 const projectSchema = new mongoose.Schema({
   name: {
@@ -15,6 +16,12 @@ const projectSchema = new mongoose.Schema({
   liveUrl: String,
   githubUrl: String,
   slug: String,
+});
+
+projectSchema.pre("validate", function () {
+  if (this.name && !this.slug) {
+    this.slug = slugify(this.name, { lower: true, strict: true });
+  }
 });
 
 module.exports = mongoose.model("Project", projectSchema);
