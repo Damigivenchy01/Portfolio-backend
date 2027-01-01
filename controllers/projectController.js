@@ -26,7 +26,7 @@ exports.getProject = async (req, res, next) => {
   }
 };
 
-exports.createProject = async (req, res, next) => {
+exports.createProject = async (req, res) => {
   try {
     const {
       name,
