@@ -8,7 +8,13 @@ const projectSchema = new mongoose.Schema({
   image: String,
   techStack: [String],
   description: String,
-  url: String,
+  overview: String,
+  problem: String,
+  solution: String,
+  myRole: String,
+  liveUrl: String,
+  githubUrl: String,
+  slug: String,
 });
 
 module.exports = mongoose.model("Project", projectSchema);
