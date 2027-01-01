@@ -22,5 +22,8 @@
   },
   "devDependencies": {
     "nodemon": "^3.x.x"
+  },
+  "engines": {
+    "node": ">=22.0.0 <25.0.0"
   }
 }
